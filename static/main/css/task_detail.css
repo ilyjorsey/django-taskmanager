@@ -1,0 +1,214 @@
+/* ==================== */
+/* Global Styles */
+/* ==================== */
+body.modal-open {
+    overflow-y: scroll !important;
+    padding-right: 0 !important;
+}
+
+/* ==================== */
+/* Layout Styles */
+/* ==================== */
+.main-section {
+    width: 1200px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.task-container {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.tasks {
+    flex: 1;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comments {
+    flex: 1;
+    min-height: 400px;
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== */
+/* Header & Title Styles */
+/* ==================== */
+.main-section h1 {
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 1.5rem;
+}
+
+.task-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    gap: 15px;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.tasks h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #333333;
+    margin-bottom: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==================== */
+/* Task Status Styles */
+/* ==================== */
+.task-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 12px;
+    background: #f0f0f0;
+    color: #555;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.task-status.new {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.task-status.in-progress {
+    background: #fff8e1;
+    color: #ff8f00;
+}
+
+.task-status.completed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.task-status.urgent {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* ==================== */
+/* Task Field Styles */
+/* ==================== */
+.task-field {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: #555555;
+    line-height: 1.5;
+}
+
+.task-field strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* ==================== */
+/* Icon Buttons Styles */
+/* ==================== */
+.task-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Общие стили для иконок-кнопок */
+.task-actions .icon-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Изначально круглые */
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.task-actions .icon-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 8px; /* 8px при наведении */
+}
+
+.task-actions .icon-btn:active {
+    transform: scale(0.95);
+    border-radius: 8px; /* 8px при нажатии */
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Анимация перехода для плавного изменения border-radius */
+.task-actions .icon-btn {
+    transition: all 0.2s ease, border-radius 0.2s ease;
+}
+
+/* Иконки внутри кнопок */
+.task-actions .icon-btn img {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+}
+
+.task-actions .icon-btn:hover img {
+    transform: scale(1.1);
+}
+
+/* Кнопка редактирования */
+.task-actions .edit-btn {
+    color: #495057;
+}
+
+/* Кнопка удаления */
+.task-actions .btn-danger {
+    color: #dc3545;
+}
+
+/* ==================== */
+/* Responsive Adjustments */
+/* ==================== */
+@media (max-width: 768px) {
+    .task-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .task-header-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .task-actions {
+        align-self: flex-end;
+    }
+
+    .tasks h2 {
+        font-size: 1.5rem;
+    }
+}

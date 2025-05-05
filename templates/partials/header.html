@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'partials/header.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+    <a href="{% url 'main:main_page' %}">
+        <div class="logo">To-Do</div>
+    </a>
+    <div class="profile-icon">
+        <img src="{% static 'partials/img/account.svg' %}" alt="Profile" />
+    </div>
+</header>
+</body>
+</html>

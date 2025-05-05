@@ -1,0 +1,14 @@
+<div class="modal-header">
+    <h5 class="modal-title">Создать задачу</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+    <form hx-post="{% url 'main:create_task' %}" hx-target="#dialog">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть</button>
+            <button type="submit" class="btn btn-primary">Создать</button>
+        </div>
+    </form>
+</div>

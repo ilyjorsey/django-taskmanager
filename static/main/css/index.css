@@ -1,0 +1,347 @@
+body.modal-open {
+    overflow-y: scroll !important;
+    padding-right: 0 !important;
+}
+
+.main-section {
+    width: 1200px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-section h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f0f0f0;
+    display: inline-block;
+}
+
+
+.main-section h2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #333333;
+    margin: 1.5rem 0 1rem;
+    position: relative;
+    padding-left: 15px;
+}
+
+.main-section h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 70%;
+    width: 4px;
+    background: #3498db;
+    border-radius: 2px;
+}
+
+/* Контейнер задач */
+.tasks-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0;
+    margin: 20px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc #f5f5f5;
+}
+
+.tasks-scroll {
+    display: flex;
+    gap: 15px;
+    padding: 0 10px 15px;
+}
+
+.task {
+    width: 30vh;
+    min-width: 220px;
+    height: 15vh;
+    min-height: 120px;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eaeaea;
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.task:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    background: #f9f9f9;
+}
+
+.tasks-container a:hover {
+    text-decoration: none !important;
+}
+
+.task__status {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #555;
+    margin-bottom: 8px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    align-self: flex-start;
+    background: #f0f0f0;
+}
+
+.task__content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #222;
+    padding: 8px 0;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.task__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    font-size: 11px;
+    color: #888;
+}
+
+.tasks-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.tasks-container::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 3px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+.tasks-container::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+.task-status.new {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.task-status.in-progress {
+    background: #fff8e1;
+    color: #ff8f00;
+}
+
+.task-status.completed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.task-status.urgent {
+    background: #ffebee;
+    color: #c62828;
+}
+
+
+.btn {
+    padding: 10px 24px;
+    background-color: #1a5dd0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #136fa9;
+}
+
+.important {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 24px;
+    height: 24px;
+}
+
+.teams-section {
+    width: 1200px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px 20px;
+}
+
+.teams-section h2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #333333;
+    margin: 1.5rem 0 1rem;
+    position: relative;
+    padding-left: 15px;
+}
+
+.teams-section h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 70%;
+    width: 4px;
+    background: #3498db;
+    border-radius: 2px;
+}
+
+
+/* Стили для секции команд */
+.teams-section {
+    width: 1200px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 10px 20px;
+}
+
+.teams-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.team-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 16px;
+    transition: all 0.3s ease;
+    border: 1px solid #eaeaea;
+}
+
+.team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.team-card__header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    position: relative; /* Добавляем для позиционирования кнопок */
+}
+
+.team-card__actions {
+    margin-left: auto; /* Выталкивает кнопки вправо */
+    display: flex;
+    gap: 8px; /* Расстояние между иконками */
+}
+
+.team-card__action-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.team-card__action-btn:hover {
+    opacity: 1;
+}
+
+.team-card__name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 12px 0 0; /* Добавляем отступ справа */
+    flex-grow: 1; /* Занимает все доступное пространство */
+}
+
+.team-card__icon {
+    width: 40px;
+    height: 40px;
+    background-color: #3498db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.team-card__name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.team-card__members {
+    margin-top: 12px;
+}
+
+.team-card__member {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.team-card__member-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    color: #555;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.team-card__member-name {
+    color: #555;
+}
+
+.team-card__empty {
+    color: #888;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.edit-ico {
+    width: 24px;
+    height: 24px;
+}
