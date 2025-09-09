@@ -1,10 +1,14 @@
-from django.contrib.auth import login as auth_login, logout as auth_logout, authenticate
-from django.contrib import messages
-from django.shortcuts import render, redirect
+from django.contrib.auth import logout as auth_logout
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 
+
 class CustomLoginView(LoginView):
+    template_name = 'registration/login.html'
+    authentication_form = AuthenticationForm
+
     def get_success_url(self):
         return reverse_lazy('main:main_page')
 

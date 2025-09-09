@@ -1,0 +1,7 @@
+<div class="comment" id="comment-{{ comment.id }}">
+    <div class="comment-header">
+        <strong>{{ comment.author.username }}</strong>
+        <span class="comment-time">{{ comment.created_at|date:"H:i" }}</span>
+    </div>
+    <div class="comment-body">{{ comment.body }}</div>
+</div>

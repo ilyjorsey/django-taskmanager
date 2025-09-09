@@ -31,3 +31,25 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+
+document.body.addEventListener('showMessage', function (evt) {
+    // Создаем временное уведомление
+    const toast = document.createElement('div');
+    toast.className = 'toast-message';
+    toast.textContent = evt.detail.value;
+    document.body.appendChild(toast);
+
+    // Анимация появления
+    setTimeout(() => {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateY(0)';
+    }, 10);
+
+    // Через 3 секунды удаляем уведомление
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-20px)';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+});

@@ -22,7 +22,7 @@ class CustomUserCreationForm(UserCreationForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
-        # Генерация username из ФИО
+
         user.username = f"{self.cleaned_data['last_name']} {self.cleaned_data['first_name']} {self.cleaned_data['patronymic']}"
         if commit:
             user.save()

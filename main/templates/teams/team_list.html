@@ -1,0 +1,45 @@
+{% load static %}
+{% for team in teams %}
+    <div class="team-card" id="team-{{ team.id }}">
+        <div class="team-card__header">
+            <div class="team-card__icon">{{ team.name|first|upper }}</div>
+            <h3 class="team-card__name">{{ team.name }}</h3>
+            {% if request.user.profile.has_admin_access %}
+                <div class="team-card__actions">
+                    <button class="team-card__action-btn team-card__edit-btn" title="Редактировать"
+                            hx-get="{% url 'main:team_edit' team.id %}"
+                            hx-target="#dialog"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modal">
+                        <img src="{% static 'main/img/edit.svg' %}" alt="Редактировать">
+                    </button>
+                    <button class="team-card__action-btn team-card__delete-btn" title="Удалить"
+                            hx-post="{% url 'main:team_remove' team.id %}"
+                            hx-target="#team-{{ team.id }}"
+                            hx-swap="outerHTML"
+                            hx-headers='{"X-CSRFToken":"{{ csrf_token }}"}'
+                            hx-confirm="Вы уверены, что хотите удалить команду '{{ team.name }}'? При удалении команды будут удалены все связанные с ней задачи!">
+                        <img src="{% static 'main/img/delete.svg' %}" alt="Удалить">
+                    </button>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="team-card__members">
+            {% for profile in team.profile_set.all %}
+                <div class="team-card__member">
+                    <div class="team-card__member-avatar">
+                        {{ profile.user.username|first|upper }}
+                    </div>
+                    <span class="team-card__member-name">
+                            {{ profile.user.get_full_name|default:profile.user.username }}
+                        </span>
+                </div>
+            {% empty %}
+                <div class="team-card__empty">Нет участников</div>
+            {% endfor %}
+        </div>
+    </div>
+{% empty %}
+    <p>Вы пока не состоите ни в одной команде</p>
+{% endfor %}

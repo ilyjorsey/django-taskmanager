@@ -12,8 +12,12 @@
     <a href="{% url 'main:main_page' %}">
         <div class="logo">To-Do</div>
     </a>
-    <div class="profile-icon">
-        <img src="{% static 'partials/img/account.svg' %}" alt="Profile" />
+    <div class="profile">
+        <form method="post" action="{% url 'users:logout' %}">
+            {% csrf_token %}
+            <a href="{% url 'users:logout' %}" class="login">Выйти</a>
+
+        </form>
     </div>
 </header>
 </body>

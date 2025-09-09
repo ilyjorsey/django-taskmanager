@@ -4,11 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="{% static 'main/css/task_detail.css' %}">
-    <title>{{ task.title }}</title>
+    <title>Задача - {{ task.title }}</title>
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
           integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js"></script>
 </head>
@@ -17,40 +16,44 @@
 <section class="main-section">
 
     <div id="modal" class="modal fade" tabindex="-1">
-        <div class="modal-dialog">
+        <div class="modal-dialog" hx-target="this">
             <div id="dialog" class="modal-content">
-                <!-- Форма будет загружаться сюда через HTMX -->
+                <!-- Форма будет загружаться сюда -->
             </div>
         </div>
     </div>
 
+    {% if request.user.profile.has_admin_access %}
+    <div class="task-actions-bar">
+        <div class="container">
+            {% csrf_token %}
+            <button type="button"
+                    class="action-btn btn-edit"
+                    hx-get="{% url 'main:task_edit' task.id %}"
+                    hx-target="#dialog"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modal">
+                <img src="{% static 'main/img/edit.svg' %}" alt="Изменить">
+                <span>Редактировать</span>
+            </button>
+
+            <button type="button"
+                    class="action-btn btn-delete"
+                    hx-confirm="Вы уверены, что хотите удалить задачу '{{ task.title }}'?"
+                    hx-post="{% url 'main:remove_task' task.id %}">
+                <img src="{% static 'main/img/delete.svg' %}" alt="Удалить">
+                <span>Удалить</span>
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
     <div class="task-container">
         <div class="tasks">
             <div class="task-header-wrapper">
-
                 <div class="task-header">
                     <h2>{{ task.title }}</h2>
                     <span class="task-status {{ task.status|lower|slugify }}">{{ task.get_status_display }}</span>
-                </div>
-
-                <div class="task-actions">
-                    {% csrf_token %}
-                    <button type="button"
-                            class="icon-btn btn-danger"
-                            hx-post="{% url 'main:remove_task' task.id %}"
-                            title="Удалить">
-                        <img src="{% static 'main/img/delete.svg' %}" alt="Удалить">
-                    </button>
-
-                    <button type="button"
-                            class="icon-btn edit-btn"
-                            hx-get="{% url 'main:task_edit' task.id %}"
-                            hx-target="#dialog"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modal"
-                            title="Изменить">
-                        <img src="{% static 'main/img/edit.svg' %}" alt="Изменить">
-                    </button>
                 </div>
             </div>
 
@@ -64,9 +67,23 @@
         </div>
 
         <div class="comments">
-            <!-- Пока пусто -->
-        </div>
+            <div class="chat-container">
+                <div id="comments-list"
+                     hx-get="{% url 'main:get_comments' task.id %}"
+                     hx-trigger="every 2s, load">
+                    {% include 'tasks/comments/comments_list.html' %}
+                </div>
 
+                <form hx-post="{% url 'main:send_comment' task.id %}"
+                      hx-target="#comments-list"
+                      hx-swap="afterbegin"
+                      class="message-form">
+                    {% csrf_token %}
+                    <input type="text" name="message" placeholder="Ваш комментарий к задаче..." required>
+                    <button type="submit">➤</button>
+                </form>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -75,8 +92,17 @@
         const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
         event.detail.headers['X-CSRFToken'] = csrfToken;
     });
-</script>
 
+    document.addEventListener('DOMContentLoaded', function () {
+        document.body.addEventListener('htmx:afterRequest', function (evt) {
+            if (evt.detail.elt === document.querySelector('.message-form')) {
+                if (evt.detail.successful) {
+                    document.querySelector('.message-form input[name="message"]').value = '';
+                }
+            }
+        });
+    });
+</script>
 
 <script src="{% static 'main/js/dialog.js' %}"></script>
 </body>

@@ -48,7 +48,6 @@ body.modal-open {
     border-radius: 2px;
 }
 
-/* Контейнер задач */
 .tasks-container {
     width: 100%;
     overflow-x: auto;
@@ -61,7 +60,6 @@ body.modal-open {
 .tasks-scroll {
     display: flex;
     gap: 15px;
-    padding: 0 10px 15px;
 }
 
 .task {
@@ -190,10 +188,13 @@ body.modal-open {
     height: 24px;
 }
 
+/* ==================== */
+/* Teams Section Styles */
+/* ==================== */
 .teams-section {
     width: 1200px;
     max-width: 100%;
-    margin: 0 auto;
+    margin: 20px auto;
     padding: 10px 20px;
 }
 
@@ -216,15 +217,6 @@ body.modal-open {
     width: 4px;
     background: #3498db;
     border-radius: 2px;
-}
-
-
-/* Стили для секции команд */
-.teams-section {
-    width: 1200px;
-    max-width: 100%;
-    margin: 20px auto;
-    padding: 10px 20px;
 }
 
 .teams-container {
@@ -253,34 +245,7 @@ body.modal-open {
     margin-bottom: 12px;
     padding-bottom: 12px;
     border-bottom: 1px solid #f0f0f0;
-    position: relative; /* Добавляем для позиционирования кнопок */
-}
-
-.team-card__actions {
-    margin-left: auto; /* Выталкивает кнопки вправо */
-    display: flex;
-    gap: 8px; /* Расстояние между иконками */
-}
-
-.team-card__action-btn {
-    background: none;
-    border: none;
-    padding: 4px;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-}
-
-.team-card__action-btn:hover {
-    opacity: 1;
-}
-
-.team-card__name {
-    font-size: 18px;
-    font-weight: 600;
-    color: #333;
-    margin: 0 12px 0 0; /* Добавляем отступ справа */
-    flex-grow: 1; /* Занимает все доступное пространство */
+    position: relative;
 }
 
 .team-card__icon {
@@ -301,7 +266,8 @@ body.modal-open {
     font-size: 18px;
     font-weight: 600;
     color: #333;
-    margin: 0;
+    margin: 0 12px 0 0;
+    flex-grow: 1;
 }
 
 .team-card__members {
@@ -341,7 +307,197 @@ body.modal-open {
     padding: 10px 0;
 }
 
-.edit-ico {
-    width: 24px;
-    height: 24px;
+/* ==================== */
+/* Team Action Buttons */
+/* ==================== */
+.team-card__actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.team-card__action-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.team-card__action-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+}
+
+.team-card__action-btn:active {
+    transform: scale(0.95);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.team-card__action-btn img {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+}
+
+.team-card__action-btn:hover img {
+    transform: scale(1.1);
+}
+
+.team-card__edit-btn {
+    color: #495057;
+}
+
+.team-card__delete-btn {
+    color: #dc3545;
+}
+
+.toast-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    max-width: 300px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Общие стили для всех модальных форм */
+.modal-body form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 0.5rem;
+}
+
+/* Стили для контейнеров полей формы (работает и для p и для .mb-3) */
+.modal-body form > p,
+.modal-body form > .mb-3 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 0;
+}
+
+/* Стили для всех меток */
+.modal-body form label,
+.modal-body form .form-label {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #495057;
+    margin-bottom: 0;
+}
+
+/* Стили для всех полей ввода */
+.modal-body form input[type="text"],
+.modal-body form input[type="date"],
+.modal-body form select,
+.modal-body form textarea {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.3rem;
+    width: 100%;
+    font-size: 0.95rem;
+    color: #495057;
+    background-color: #fff;
+    transition: border-color 0.15s ease-in-out;
+}
+
+.modal-body form input[type="text"]:focus,
+.modal-body form input[type="date"]:focus,
+.modal-body form select:focus,
+.modal-body form textarea:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Специальные стили для отдельных элементов */
+.modal-body form .task-description-input {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.modal-body form select[multiple] {
+    min-height: 120px;
+    padding: 0.5rem;
+}
+
+.modal-body form select[multiple] option {
+    padding: 0.35rem 0.75rem;
+}
+
+/* Стили для чекбокса критичности */
+.modal-body form p:has(.criticality-checkbox),
+.modal-body form .mb-3:has(.criticality-checkbox) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.modal-body form .criticality-checkbox {
+    width: auto;
+    height: 1.1em;
+    margin: 0;
+}
+
+/* Стили для ошибок валидации */
+.modal-body form .text-danger {
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    color: #dc3545;
+}
+
+/* Стили для футера модального окна */
+.modal-footer {
+    padding: 1rem 0 0 0;
+    border-top: 1px solid #e9ecef;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 576px) {
+    .modal-body form {
+        gap: 1rem;
+    }
+
+    .modal-body form > p,
+    .modal-body form > .mb-3 {
+        gap: 0.4rem;
+    }
+
+    .modal-body form p:has(.criticality-checkbox),
+    .modal-body form .mb-3:has(.criticality-checkbox) {
+        gap: 0.5rem;
+    }
+
+    .modal-footer {
+        gap: 0.5rem;
+    }
 }

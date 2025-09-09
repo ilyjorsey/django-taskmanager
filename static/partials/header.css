@@ -1,4 +1,6 @@
-
+.header a:hover{
+    text-decoration: none !important;
+}
 
 * {
     margin: 0;
@@ -17,7 +19,6 @@ body {
     overflow-y: scroll;
 }
 
-
 .header {
     width: 1200px;
     max-width: 100%;
@@ -29,13 +30,15 @@ body {
     background-color: #ffffff;
 }
 
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
 .logo {
     font-size: 24px;
     font-weight: bold;
     color: #333333;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
 }
 
 .profile-icon img {
@@ -44,4 +47,3 @@ body {
     border-radius: 50%;
     cursor: pointer;
 }
-

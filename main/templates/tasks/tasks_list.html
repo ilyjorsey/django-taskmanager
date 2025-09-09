@@ -1,0 +1,21 @@
+{% load static %}
+{% for task in tasks %}
+    <a href="{% url 'main:task_detail' task.id %}">
+        <div class="task">
+            {% if task.criticality == True %}
+                <img src="{% static 'main/img/important.svg' %}" alt="" class="important">
+            {% endif %}
+            <div class="task__status"><span
+                    class="task-status {{ task.status|lower|slugify }}">{{ task.get_status_display }}</span>
+            </div>
+            <div class="task__content">
+                {{ task.title|truncatechars:40 }}
+            </div>
+            <div class="task__meta">
+                <span class="task__date">{{ task.created_at|date:"d.m.Y" }} - {{ task.due_date|date:"d.m.Y" }}</span>
+            </div>
+        </div>
+    </a>
+{% empty %}
+    <p>Задач пока нет</p>
+{% endfor %}
